@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Accessible multi-sensory alarm clock for users with visual or hearing impairments." />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>Accessible Alarm Clock</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x23F0;</text></svg>" />
+</head>
+<body>
+  <!-- Skip navigation link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-container">
+    <header role="banner">
+      <h1>Accessible Alarm Clock</h1>
+    </header>
+
+    <main id="main-content" role="main">
+      <!-- ========== Clock Display ========== -->
+      <section class="clock-display" aria-label="Current time">
+        <div id="clock-time" class="clock-time" aria-live="polite" aria-atomic="true">--:-- --</div>
+        <div id="clock-date" class="clock-date"></div>
+      </section>
+
+      <!-- ========== Snooze Banner ========== -->
+      <div id="snooze-banner" class="snooze-banner" role="alert" hidden>
+        Snoozed — ringing again in <span id="snooze-countdown">0:00</span>
+      </div>
+
+      <!-- ========== Alarms Section ========== -->
+      <section class="section" aria-label="Alarms">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <h2 class="section-title" style="margin-bottom:0; border:none; padding:0;">Alarms</h2>
+          <button id="add-alarm-btn" class="btn btn-primary" aria-label="Add new alarm">
+            + Add Alarm
+          </button>
+        </div>
+
+        <ul id="alarm-list" class="alarm-list" role="list" aria-label="Alarm list"></ul>
+        <p id="alarm-empty" class="empty-state" hidden>
+          No alarms set. Tap "Add Alarm" to create one.
+        </p>
+      </section>
+
+      <!-- ========== Settings Section ========== -->
+      <section class="section" aria-label="Alert settings">
+        <h2 class="section-title">Alert Settings</h2>
+
+        <div class="settings-group">
+          <fieldset>
+            <legend class="sr-only">Choose which alert channels to use</legend>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="setting-audio" checked />
+                Audio alerts (tones + spoken time)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="setting-haptic" checked />
+                Haptic alerts (vibration)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="setting-visual" checked />
+                Visual alerts (screen flash)
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="settings-group">
+          <label for="setting-snooze">Snooze duration (minutes)</label>
+          <select id="setting-snooze">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+      </section>
+    </main>
+
+    <footer role="contentinfo" style="text-align:center; padding:1.5rem 0; color:var(--text-secondary); font-size:0.85rem;">
+      <p>WCAG 2.1 AA Compliant &middot; Works Offline</p>
+    </footer>
+  </div>
+
+  <!-- ========== Alarm Modal ========== -->
+  <div id="alarm-modal-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="alarm-modal-title">
+    <div class="modal">
+      <h2 id="alarm-modal-title">Add Alarm</h2>
+
+      <div class="form-group">
+        <label for="alarm-time-input">Time</label>
+        <input type="time" id="alarm-time-input" required aria-required="true" />
+      </div>
+
+      <div class="form-group">
+        <label for="alarm-label-input">Label (optional)</label>
+        <input type="text" id="alarm-label-input" placeholder="e.g. Wake up" maxlength="50" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="alarm-modal-save" class="btn btn-primary">Save</button>
+        <button id="alarm-modal-cancel" class="btn btn-outline">Cancel</button>
+        <button id="alarm-modal-delete" class="btn btn-danger" hidden>Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Ringing Overlay ========== -->
+  <div id="ringing-overlay" class="ringing-overlay" hidden tabindex="-1" role="alertdialog" aria-label="Alarm ringing">
+    <div id="ringing-time" class="ringing-time">--:-- --</div>
+    <div id="ringing-label" class="ringing-label">Alarm</div>
+    <div class="ringing-actions">
+      <button id="dismiss-btn" class="btn btn-danger btn-lg">Dismiss</button>
+      <button id="snooze-btn" class="btn btn-primary btn-lg">Snooze</button>
+    </div>
+  </div>
+
+  <!-- ========== Visual Flash Overlay ========== -->
+  <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+  <!-- ========== Live Region for Screen Readers ========== -->
+  <div id="live-region" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- ========== Scripts ========== -->
+  <script src="audio.js"></script>
+  <script src="haptic.js"></script>
+  <script src="visual.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
