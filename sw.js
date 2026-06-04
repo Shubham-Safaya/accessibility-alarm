@@ -15,6 +15,8 @@ const STATIC_ASSETS = [
   './src/haptic.js',
   './src/visual.js',
   './src/manifest.json',
+  './src/icons/icon-192.png',
+  './src/icons/icon-512.png',
 ];
 
 // ---------- Install ----------
